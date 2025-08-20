@@ -1,0 +1,71 @@
+
+{
+  "name": "ColdReach AI Job Outreach Plan",
+  "description": "Multi-agent pipeline to parse resume, match jobs, draft emails, collect approval, and send",
+  "steps": [
+    {
+      "id": "parse_resume",
+      "description": "Extract text and profile from uploaded resume",
+      "tool": "ResumeParserTool",
+      "inputs": ["resume_file_path"],
+      "outputs": ["resume_text"]
+    },
+    {
+      "id": "extract_profile", 
+      "tool": "SkillExtractorTool",
+      "inputs": ["resume_text"],
+      "outputs": ["user_profile"]
+    },
+    {
+      "id": "fetch_jobs",
+      "description": "Fetch jobs via API or fallback to mock dataset",
+      "tool": "JobSearchTool", 
+      "inputs": ["user_profile.target_roles", "user_profile.preferred_locations"],
+      "outputs": ["job_postings"]
+    },
+    {
+      "id": "match_jobs",
+      "tool": "JobMatchTool",
+      "inputs": ["user_profile.skills", "job_postings"],
+      "params": {"top_n": 5},
+      "outputs": ["matches"]
+    },
+    {
+      "id": "generate_emails",
+      "foreach": "matches",
+      "tool": "EmailTemplateTool",
+      "inputs": ["user_profile", "item.job", "item.matched_skills", "item.fit_score", "user_profile.tone"],
+      "outputs": ["email_drafts"]
+    },
+    {
+      "id": "approve_emails",
+      "type": "clarification",
+      "inputs": ["email_drafts"],
+      "prompt": "Review and edit drafts. Select which to send, adjust tone, confirm attachment.",
+      "outputs": ["approved_email_drafts"]
+    },
+    {
+      "id": "send_emails",
+      "foreach": "approved_email_drafts", 
+      "tool": "MailerTool",
+      "inputs": ["item.to", "item.subject", "item.body_markdown", "item.attachments"],
+      "outputs": ["send_statuses"]
+    },
+    {
+      "id": "log_outreach",
+      "tool": "OutreachLogTool",
+      "inputs": ["user_profile", "matches", "approved_email_drafts", "send_statuses"],
+      "outputs": ["log_result"]
+    }
+  ],
+  "error_policy": {
+    "on_tool_error": "retry_once_then_fallback"
+  },
+  "fallbacks": {
+    "JobSearchTool": "UseMockJobsTool",
+    "MailerTool": "SimulatedMailerTool"
+  },
+  "auth": {
+    "MailerTool": "oauth_gmail"
+  }
+}

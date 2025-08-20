@@ -1,0 +1,15 @@
+file_name,category,description,language,lines,purpose
+coldreach_ai_plan.json,Core,Portia AI Plan definition with multi-agent workflow,JSON,50,Defines the complete agent orchestration plan
+main_coldreach_ai.py,Core,Main Portia implementation with clarification handlers,Python,200,Entry point and workflow orchestration
+resume_parser_tool.py,Tools,PDF/DOC resume parsing tool,Python,50,Extract text from resume files
+skill_extractor_tool.py,Tools,LLM-based skill extraction tool,Python,60,Parse structured profile from resume text
+job_search_tool.py,Tools,JSearch API integration with mock fallback,Python,100,Search for relevant job opportunities
+job_match_tool.py,Tools,Skill-based job matching algorithm,Python,80,Calculate job-candidate compatibility scores
+email_template_tool.py,Tools,Personalized email generation with tone control,Python,120,Generate context-aware cold emails
+mailer_tool.py,Tools,Gmail API integration for email sending,Python,90,Send emails via Gmail with OAuth2
+outreach_log_tool.py,Tools,Analytics and logging tool,Python,80,Track outreach activities and metrics
+streamlit_ui.py,UI,Streamlit web interface,Python,150,Web-based user interface
+react_ui/src/App.js,UI,React web application,JavaScript,100,Modern React-based interface
+mock_data.py,Data,Sample data for testing and demos,Python,80,Provide realistic test data
+requirements.txt,Config,Python dependencies,Text,30,Package requirements specification
+.env.template,Config,Environment variables template,Text,20,Configuration template for setup
